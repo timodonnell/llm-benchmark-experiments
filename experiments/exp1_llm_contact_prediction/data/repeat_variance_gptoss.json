@@ -1,0 +1,17 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "variant": "v7_confind_exactR",
+  "temperature": 0.0,
+  "repeats": 3,
+  "n_proteins": 16,
+  "aggregate_means": [
+    0.0374628031494296,
+    0.02394608691012543,
+    0.027024709449484093
+  ],
+  "aggregate_sd": 0.00578439793008897,
+  "aggregate_range": 0.013516716239304165,
+  "mean_per_protein_sd": 0.02046042209018307,
+  "max_per_protein_sd": 0.08570991287109667,
+  "proteins_identical_across_runs": "0/16"
+}
