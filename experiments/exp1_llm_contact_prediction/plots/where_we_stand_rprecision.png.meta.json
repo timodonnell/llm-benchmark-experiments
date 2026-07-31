@@ -1,0 +1,30 @@
+{
+  "script": "plot.py",
+  "means": {
+    "GPT-OSS 20B": 0.026707452021245918,
+    "GPT-OSS 20B\n+ strategy\n(n=278 subset)": 0.029940700098569095,
+    "Qwen3.5 9B\n(n=22 subset)": 0.034166806409945516,
+    "MarinFold #117 best\nn=100 rollouts": 0.5349679329383857,
+    "MarinFold #61": 0.3389367737782733,
+    "MarinFold #67\n(untuned)": 0.029464298618116,
+    "Protenix-v2 \u00b7 SS": 0.6031578401726864,
+    "Protenix-v2 \u00b7 MSA": 0.8118214040198143,
+    "ESMFold": 0.7553286610904633,
+    "ESMFold2": 0.7862849202602139,
+    "random": 0.012074648536261815
+  },
+  "n": {
+    "GPT-OSS 20B": 554,
+    "GPT-OSS 20B\n+ strategy\n(n=278 subset)": 278,
+    "Qwen3.5 9B\n(n=22 subset)": 22,
+    "MarinFold #117 best\nn=100 rollouts": 554,
+    "MarinFold #61": 554,
+    "MarinFold #67\n(untuned)": 554,
+    "Protenix-v2 \u00b7 SS": 554,
+    "Protenix-v2 \u00b7 MSA": 554,
+    "ESMFold": 554,
+    "ESMFold2": 554,
+    "random": 554
+  },
+  "caption": "Contact R-precision (all, sep>=6) on the MarinFold 554-protein eval set: general-purpose LLMs prompted with sequence only and no tools, vs the MarinFold contacts-v1 models and the structure predictors. Bars marked 'subset' cover fewer than 554 proteins."
+}

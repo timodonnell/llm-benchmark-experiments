@@ -1,0 +1,15 @@
+[project]
+name = "exp1-llm-contact-prediction"
+version = "0.1.0"
+description = "Benchmark LLMs on residue-residue contact prediction (MarinFold 554-protein eval set)"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.60",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+_scratch*
+data/smoke.jsonl
+# Raw responses are committed gzipped (see README "Artifacts"); the uncompressed
+# working copies are not.
+data/responses_*.jsonl
