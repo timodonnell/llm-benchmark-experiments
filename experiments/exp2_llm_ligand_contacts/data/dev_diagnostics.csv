@@ -1,0 +1,141 @@
+model,variant,effort,temperature,pdb_id,ccd_id,n_true_contacts,n_protein_residues,input_tokens,output_tokens,reasoning_tokens,elapsed_s,stop_reason,outcome,parse_method,truncated,n_raw,n_pred,n_unparseable,n_unknown_residue,n_not_protein,n_duplicate,n_resname_mismatch,parse_error,frac_consecutive,frac_sticky,frac_sticky_background,n_distinct_chains
+openai/gpt-oss-20b,v1_minimal,low,0.0,7BLG,GAL,5,142,43627.0,87.0,,3.43,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29577464788732394,0.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,6Y7L,QMG,7,113,36127.0,56.0,,4.59,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.40707964601769914,0.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7P4V,DAT,12,113,35504.0,634.0,,7.4,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3274336283185841,0.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7MS7,ZQ1,11,227,69323.0,766.0,,9.92,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3568281938325991,0.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7MAE,XUS,24,198,62055.0,467.0,,10.36,stop,ok,json,False,10.0,10,0.0,0.0,0.0,0.0,1.0,,1.0,0.4,0.36363636363636365,1.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7WPW,F15,10,133,43328.0,222.0,,3.38,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3082706766917293,0.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7UMV,NUU,11,150,47933.0,679.0,,7.78,stop,ok,json,False,22.0,22,0.0,0.0,0.0,0.0,0.0,,1.0,0.36363636363636365,0.4066666666666667,1.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7ZYS,KNR,14,193,57205.0,44.0,,2.67,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29015544041450775,0.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7X9K,8OG,14,129,45845.0,304.0,,4.95,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3643410852713178,0.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7Z1Q,NIO,8,191,60467.0,269.0,,4.95,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.32460732984293195,0.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,8G43,ZU6,7,99,31113.0,84.0,,1.73,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7BLG,GAL,5,142,43702.0,77.0,,2.29,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29577464788732394,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,6Y7L,QMG,7,113,36202.0,219.0,,3.27,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.40707964601769914,0.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7W06,ITN,10,207,62886.0,1724.0,,17.22,stop,unparseable,json,False,5.0,0,0.0,3.0,2.0,0.0,0.0,no usable residues after filtering (5 raw),,,0.3333333333333333,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7MAE,XUS,24,198,62130.0,355.0,,5.16,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7NB4,U6Q,11,151,47878.0,2116.0,,19.84,stop,ok,json,False,99.0,99,0.0,0.0,0.0,0.0,2.0,,1.0,0.3838383838383838,0.36423841059602646,1.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7ZU2,DHT,15,242,77845.0,3173.0,,34.24,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.43388429752066116,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7JMV,4NC,12,223,69424.0,4623.0,,42.58,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.34080717488789236,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7P4V,DAT,12,113,35579.0,1515.0,,19.22,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3274336283185841,0.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7NB4,U6Q,11,151,47803.0,5522.0,,65.68,stop,unparseable,json,False,10.0,0,0.0,10.0,0.0,0.0,0.0,no usable residues after filtering (10 raw),,,0.36423841059602646,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7W06,ITN,10,207,62961.0,599.0,,8.6,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3333333333333333,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7UMV,NUU,11,150,48008.0,2486.0,,30.56,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.4066666666666667,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7WPW,F15,10,133,43403.0,2106.0,,22.91,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3082706766917293,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7ZYS,KNR,14,193,57280.0,1122.0,,10.95,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29015544041450775,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7ZU2,DHT,15,242,77920.0,2089.0,,22.97,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.43388429752066116,0.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,6Y7L,QMG,7,113,36216.0,400.0,,5.72,stop,unparseable,json,False,7.0,0,0.0,6.0,1.0,0.0,0.0,no usable residues after filtering (7 raw),,,0.40707964601769914,0.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7AMC,73B,9,230,77469.0,1570.0,,15.44,stop,ok,json,False,9.0,9,0.0,0.0,0.0,0.0,1.0,,1.0,0.3333333333333333,0.3391304347826087,1.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,8G43,ZU6,7,99,31188.0,3236.0,,25.92,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7BLG,GAL,5,142,43716.0,289.0,,3.85,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29577464788732394,0.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7MAE,XUS,24,198,62144.0,120.0,,3.25,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7AMC,73B,9,230,77455.0,13608.0,,150.97,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3391304347826087,0.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7JMV,4NC,12,223,69438.0,5341.0,,48.28,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.34080717488789236,0.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7P4V,DAT,12,113,35593.0,949.0,,8.91,stop,unparseable,json,False,12.0,0,0.0,9.0,3.0,0.0,0.0,no usable residues after filtering (12 raw),,,0.3274336283185841,0.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7NB4,U6Q,11,151,47892.0,1159.0,,15.39,stop,ok,json,False,11.0,11,0.0,0.0,0.0,0.0,1.0,,0.9,0.2727272727272727,0.36423841059602646,1.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7AMC,73B,9,230,77380.0,230.0,,5.74,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3391304347826087,0.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7WPW,F15,10,133,43417.0,1385.0,,18.17,stop,ok,json,False,10.0,10,0.0,0.0,0.0,0.0,8.0,,1.0,0.2,0.3082706766917293,1.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7W06,ITN,10,207,62975.0,2526.0,,33.72,stop,ok,json,False,10.0,10,0.0,0.0,0.0,0.0,0.0,,1.0,0.2,0.3333333333333333,1.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7UMV,NUU,11,150,48022.0,6515.0,,60.93,stop,unparseable,json,False,11.0,0,0.0,9.0,2.0,0.0,0.0,no usable residues after filtering (11 raw),,,0.4066666666666667,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7Z1Q,NIO,8,191,60542.0,16451.0,,176.7,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.32460732984293195,0.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7MS7,ZQ1,11,227,69412.0,17631.0,,208.38,stop,ok,json,False,11.0,11,0.0,0.0,0.0,0.0,4.0,,1.0,0.36363636363636365,0.3568281938325991,1.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,8G43,ZU6,7,99,31202.0,478.0,,6.39,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v1_minimal,low,0.0,7JMV,4NC,12,223,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v2_criterion,low,0.0,7X9K,8OG,14,129,45920.0,20357.0,,168.69,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3643410852713178,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7BLG,GAL,5,142,43793.0,1140.0,,13.75,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29577464788732394,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7JMV,4NC,12,223,69515.0,52.0,,2.92,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.34080717488789236,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7MAE,XUS,24,198,62221.0,111.0,,3.2,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v2_criterion,low,0.0,7MS7,ZQ1,11,227,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7AMC,73B,9,230,77546.0,3306.0,,38.07,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3391304347826087,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7NB4,U6Q,11,151,47969.0,692.0,,12.82,stop,unparseable,regex,True,11.0,0,0.0,9.0,2.0,0.0,0.0,no usable residues after filtering (11 raw),,,0.36423841059602646,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7UMV,NUU,11,150,48099.0,231.0,,4.08,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.4066666666666667,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7P4V,DAT,12,113,35670.0,1454.0,,18.5,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3274336283185841,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,6Y7L,QMG,7,113,36293.0,5701.0,,60.72,stop,unparseable,json,False,7.0,0,0.0,6.0,1.0,0.0,0.0,no usable residues after filtering (7 raw),,,0.40707964601769914,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7W06,ITN,10,207,63052.0,729.0,,9.49,stop,ok,json,False,10.0,10,0.0,0.0,0.0,0.0,3.0,,1.0,0.2,0.3333333333333333,1.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7ZYS,KNR,14,193,57294.0,16485.0,,178.36,stop,ok,json,False,14.0,14,0.0,0.0,0.0,0.0,6.0,,1.0,0.35714285714285715,0.29015544041450775,1.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7X9K,8OG,14,129,46011.0,2056.0,,25.9,stop,unparseable,json,False,14.0,0,0.0,13.0,1.0,0.0,0.0,no usable residues after filtering (14 raw),,,0.3643410852713178,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7WPW,F15,10,133,43494.0,3500.0,,45.35,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3082706766917293,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7ZYS,KNR,14,193,57371.0,1817.0,,23.29,stop,unparseable,json,False,14.0,0,0.0,13.0,1.0,0.0,0.0,no usable residues after filtering (14 raw),,,0.29015544041450775,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,6Y7L,QMG,7,113,1012.0,92.0,,1.28,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.40707964601769914,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7AMC,73B,9,230,1661.0,29.0,,0.67,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3391304347826087,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7BLG,GAL,5,142,1178.0,72.0,,1.29,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29577464788732394,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7JMV,4NC,12,223,1640.0,29.0,,0.68,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.34080717488789236,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7MAE,XUS,24,198,1508.0,29.0,,0.53,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7MS7,ZQ1,11,227,1639.0,29.0,,0.48,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3568281938325991,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7NB4,U6Q,11,151,1223.0,29.0,,0.82,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36423841059602646,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7P4V,DAT,12,113,1009.0,40.0,,0.83,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3274336283185841,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7UMV,NUU,11,150,1226.0,37.0,,0.74,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.4066666666666667,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7W06,ITN,10,207,1536.0,29.0,,0.69,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3333333333333333,0.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7ZU2,DHT,15,242,77934.0,17802.0,,219.94,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.43388429752066116,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7X9K,8OG,14,129,1109.0,29.0,,0.65,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3643410852713178,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7Z1Q,NIO,8,191,1439.0,29.0,,0.5,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.32460732984293195,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7ZU2,DHT,15,242,1728.0,29.0,,0.54,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.43388429752066116,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7WPW,F15,10,133,1133.0,277.0,,2.99,stop,ok,json,False,10.0,10,0.0,0.0,0.0,0.0,0.0,,1.0,0.4,0.3082706766917293,1.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,7ZYS,KNR,14,193,1458.0,69.0,,0.98,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29015544041450775,0.0
+openai/gpt-oss-20b,v5_seqonly,low,0.0,8G43,ZU6,7,99,1033.0,29.0,,0.88,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,6Y7L,QMG,7,113,42890.0,294.0,,4.47,stop,ok,json,False,7.0,7,0.0,0.0,0.0,0.0,0.0,,1.0,0.5714285714285714,0.40707964601769914,1.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,8G43,ZU6,7,99,31279.0,2623.0,,26.92,stop,ok,json,False,7.0,7,0.0,0.0,0.0,0.0,1.0,,1.0,0.5714285714285714,0.36363636363636365,1.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7JMV,4NC,12,223,77190.0,390.0,,6.49,stop,unparseable,json,False,12.0,0,0.0,11.0,1.0,0.0,0.0,no usable residues after filtering (12 raw),,,0.34080717488789236,0.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7MS7,ZQ1,11,227,77692.0,420.0,,9.8,stop,unparseable,json,False,11.0,0,0.0,7.0,4.0,0.0,0.0,no usable residues after filtering (11 raw),,,0.3568281938325991,0.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7MAE,XUS,24,198,69984.0,753.0,,14.0,stop,ok,json,False,24.0,24,0.0,0.0,0.0,0.0,16.0,,0.9130434782608695,0.375,0.36363636363636365,1.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7Z1Q,NIO,8,191,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7NB4,U6Q,11,151,56723.0,606.0,,7.86,stop,unparseable,json,False,11.0,0,0.0,9.0,2.0,0.0,0.0,no usable residues after filtering (11 raw),,,0.36423841059602646,0.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7UMV,NUU,11,150,54290.0,836.0,,10.19,stop,ok,json,False,11.0,11,0.0,0.0,0.0,0.0,1.0,,1.0,0.18181818181818182,0.4066666666666667,1.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7P4V,DAT,12,113,43418.0,1284.0,,15.63,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3274336283185841,0.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7WPW,F15,10,133,50526.0,189.0,,3.39,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3082706766917293,0.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7BLG,GAL,5,142,50710.0,5329.0,,58.57,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29577464788732394,0.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7X9K,8OG,14,129,52872.0,1726.0,,20.31,stop,unparseable,json,False,14.0,0,0.0,7.0,7.0,0.0,0.0,no usable residues after filtering (14 raw),,,0.3643410852713178,0.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7ZYS,KNR,14,193,65424.0,409.0,,6.88,stop,unparseable,json,False,14.0,0,0.0,13.0,1.0,0.0,0.0,no usable residues after filtering (14 raw),,,0.29015544041450775,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7MS7,ZQ1,11,227,69489.0,13899.0,,166.12,stop,ok,json,False,11.0,11,0.0,0.0,0.0,0.0,0.0,,1.0,0.36363636363636365,0.3568281938325991,1.0
+openai/gpt-oss-20b,v7_mmcif,low,0.0,6Y7L,QMG,7,113,44018.0,556.0,,7.26,stop,unparseable,json,False,7.0,0,0.0,6.0,1.0,0.0,0.0,no usable residues after filtering (7 raw),,,0.40707964601769914,0.0
+openai/gpt-oss-20b,v7_mmcif,low,0.0,7BLG,GAL,5,142,57915.0,738.0,,10.03,stop,unparseable,json,False,3.0,0,0.0,1.0,2.0,0.0,0.0,no usable residues after filtering (3 raw),,,0.29577464788732394,0.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7ZU2,DHT,15,242,84526.0,3309.0,,40.71,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.43388429752066116,0.0
+openai/gpt-oss-20b,v3_criterion_exactN,low,0.0,7X9K,8OG,14,129,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v7_mmcif,low,0.0,7MS7,ZQ1,11,227,88863.0,1789.0,,23.89,stop,ok,json,False,11.0,11,0.0,0.0,0.0,0.0,0.0,,1.0,0.36363636363636365,0.3568281938325991,1.0
+openai/gpt-oss-20b,v7_mmcif,low,0.0,7P4V,DAT,12,113,46543.0,4680.0,,51.17,stop,ok,json,False,12.0,12,0.0,0.0,0.0,0.0,0.0,,1.0,0.4166666666666667,0.3274336283185841,1.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,8G43,ZU6,7,99,39088.0,11719.0,,124.7,stop,unparseable,json,False,7.0,0,0.0,3.0,4.0,0.0,0.0,no usable residues after filtering (7 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7Z1Q,NIO,8,191,69060.0,17466.0,,152.0,stop,ok,json,False,8.0,8,0.0,0.0,0.0,0.0,1.0,,1.0,0.25,0.32460732984293195,1.0
+openai/gpt-oss-20b,v7_mmcif,low,0.0,7W06,ITN,10,207,78476.0,1269.0,,14.41,stop,unparseable,json,False,10.0,0,0.0,8.0,2.0,0.0,0.0,no usable residues after filtering (10 raw),,,0.3333333333333333,0.0
+openai/gpt-oss-20b,v7_mmcif,low,0.0,7WPW,F15,10,133,56423.0,2013.0,,23.3,stop,unparseable,json,False,10.0,0,0.0,10.0,0.0,0.0,0.0,no usable residues after filtering (10 raw),,,0.3082706766917293,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7Z1Q,NIO,8,191,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v7_mmcif,low,0.0,7UMV,NUU,11,150,60185.0,4620.0,,58.03,stop,unparseable,json,False,10.0,0,0.0,10.0,0.0,0.0,0.0,no usable residues after filtering (10 raw),,,0.4066666666666667,0.0
+openai/gpt-oss-20b,v7_mmcif,low,0.0,7Z1Q,NIO,8,191,78488.0,1093.0,,15.8,stop,unparseable,json,False,8.0,0,0.0,8.0,0.0,0.0,0.0,no usable residues after filtering (8 raw),,,0.32460732984293195,0.0
+openai/gpt-oss-20b,v7_mmcif,low,0.0,8G43,ZU6,7,99,41395.0,524.0,,7.4,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7AMC,73B,9,230,36837.0,235.0,,3.2,stop,ok,json,False,9.0,9,0.0,0.0,0.0,0.0,0.0,,1.0,0.3333333333333333,0.3391304347826087,1.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,6Y7L,QMG,7,113,17833.0,858.0,,10.92,stop,unparseable,regex,True,7.0,0,0.0,6.0,1.0,0.0,0.0,no usable residues after filtering (7 raw),,,0.40707964601769914,0.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7BLG,GAL,5,142,21545.0,446.0,,4.49,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29577464788732394,0.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7JMV,4NC,12,223,34754.0,1322.0,,15.33,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.34080717488789236,0.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7MAE,XUS,24,198,29640.0,1097.0,,13.46,stop,ok,json,False,24.0,10,0.0,9.0,5.0,0.0,0.0,,1.0,0.4,0.36363636363636365,1.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7NB4,U6Q,11,151,23813.0,234.0,,3.0,stop,unparseable,json,False,11.0,0,0.0,8.0,3.0,0.0,0.0,no usable residues after filtering (11 raw),,,0.36423841059602646,0.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7MS7,ZQ1,11,227,34158.0,418.0,,5.78,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3568281938325991,0.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7P4V,DAT,12,113,17496.0,337.0,,4.32,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3274336283185841,0.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7UMV,NUU,11,150,23776.0,337.0,,4.28,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.4066666666666667,0.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7WPW,F15,10,133,21060.0,353.0,,4.34,stop,unparseable,json,False,10.0,0,0.0,7.0,3.0,0.0,0.0,no usable residues after filtering (10 raw),,,0.3082706766917293,0.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7X9K,8OG,14,129,22143.0,3153.0,,33.05,stop,unparseable,json,False,7.0,0,0.0,0.0,7.0,0.0,0.0,no usable residues after filtering (7 raw),,,0.3643410852713178,0.0
+openai/gpt-oss-20b,v4_criterion_strategy,low,0.0,7ZU2,DHT,15,242,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7ZU2,DHT,15,242,38296.0,590.0,,7.71,stop,unparseable,json,False,15.0,0,0.0,12.0,3.0,0.0,0.0,no usable residues after filtering (15 raw),,,0.43388429752066116,0.0
+openai/gpt-oss-20b,v7_mmcif,low,0.0,7ZYS,KNR,14,193,73590.0,12191.0,,112.63,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29015544041450775,0.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,8G43,ZU6,7,99,16195.0,425.0,,4.49,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,6Y7L,QMG,6,113,36232.0,800.0,,8.06,stop,unparseable,json,False,6.0,0,0.0,5.0,1.0,0.0,0.0,no usable residues after filtering (6 raw),,,0.40707964601769914,0.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7ZYS,KNR,14,193,27922.0,4518.0,,38.27,stop,unparseable,json,False,14.0,0,0.0,14.0,0.0,0.0,0.0,no usable residues after filtering (14 raw),,,0.29015544041450775,0.0
+openai/gpt-oss-20b,v6_full_pdb,low,0.0,7W06,ITN,10,207,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v7_mmcif,low,0.0,7NB4,U6Q,11,151,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7MAE,XUS,6,198,62136.0,263.0,,5.01,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36363636363636365,0.0
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7BLG,GAL,5,142,43724.0,12263.0,,106.67,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29577464788732394,0.0
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7JMV,4NC,8,223,69445.0,8962.0,,93.98,stop,unparseable,json,False,8.0,0,0.0,5.0,3.0,0.0,0.0,no usable residues after filtering (8 raw),,,0.34080717488789236,0.0
+openai/gpt-oss-20b,v7_mmcif,low,0.0,7MAE,XUS,24,198,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7P4V,DAT,5,113,35579.0,390.0,,5.64,stop,ok,json,False,5.0,5,0.0,0.0,0.0,0.0,0.0,,0.75,0.0,0.3274336283185841,1.0
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7W06,ITN,7,207,62991.0,1082.0,,11.99,stop,unparseable,json,False,7.0,0,0.0,7.0,0.0,0.0,0.0,no usable residues after filtering (7 raw),,,0.3333333333333333,0.0
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7UMV,NUU,6,150,48050.0,3111.0,,31.96,stop,unparseable,json,False,6.0,0,0.0,4.0,2.0,0.0,0.0,no usable residues after filtering (6 raw),,,0.4066666666666667,0.0
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7WPW,F15,7,133,43445.0,1942.0,,24.85,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.3082706766917293,0.0
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7AMC,73B,8,230,77485.0,14830.0,,171.77,stop,ok,json,False,9.0,9,0.0,0.0,0.0,0.0,1.0,,1.0,0.3333333333333333,0.3391304347826087,1.0
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7Z1Q,NIO,7,191,60572.0,2037.0,,23.12,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.32460732984293195,0.0
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7ZU2,DHT,6,242,77950.0,3307.0,,32.75,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.43388429752066116,0.0
+openai/gpt-oss-20b,v7_mmcif,low,0.0,7X9K,8OG,14,129,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,8G43,ZU6,6,99,31206.0,1067.0,,12.1,stop,ok,json,False,1.0,1,0.0,0.0,0.0,0.0,0.0,,,1.0,0.36363636363636365,1.0
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7W06,ITN,10,207,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v8_lean_table,low,0.0,7Z1Q,NIO,8,191,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7ZYS,KNR,9,193,57323.0,17891.0,,211.57,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.29015544041450775,0.0
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7NB4,U6Q,6,151,47877.0,26196.0,,303.77,stop,unparseable,json,False,0.0,0,0.0,0.0,0.0,0.0,0.0,no usable residues after filtering (0 raw),,,0.36423841059602646,0.0
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7MS7,ZQ1,6,227,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,
+openai/gpt-oss-20b,v9_ligand_displaced,low,0.0,7X9K,8OG,5,129,,,,,,ReasoningBudgetExhausted,none,,,0,,,,,,,,,,

@@ -33,8 +33,29 @@ from metrics import bootstrap_ci  # noqa: E402
 COLORS = {"baseline": "#9aa5b1", "llm": "#2b6cb0", "ceiling": "#38a169"}
 
 
-def aggregate(prec: pd.DataFrame) -> pd.DataFrame:
+def aggregate(prec: pd.DataFrame, *, pool_llm: bool = False) -> pd.DataFrame:
+    """One row per predictor cell, or one pooled LLM row.
+
+    `pool_llm` exists because a per-variant breakdown at n=1..6 reads as a ranking that
+    the data cannot support — a single lucky response puts a variant above every
+    baseline. When coverage is that thin the honest figure is one pooled LLM row
+    against the baselines, and the per-variant numbers belong in a table with their n
+    beside them.
+    """
     rows = []
+    if pool_llm:
+        llm = prec[(prec.family == "llm") & (prec.scored_against == "native")]
+        if not llm.empty:
+            lo, hi = bootstrap_ci(llm["f1"].to_numpy())
+            models = sorted(llm["predictor"].unique())
+            rows.append(dict(
+                family="llm",
+                label=f"{', '.join(models)}\nall coordinate variants pooled",
+                n=len(llm), f1=llm["f1"].mean(), lo=lo, hi=hi,
+                d_fp=llm["d_fp_median"].median(),
+            ))
+        prec = prec[prec.family != "llm"]
+
     for keys, g in prec.groupby(["family", "predictor", "variant", "scored_against"],
                                 dropna=False):
         family, predictor, variant, against = keys
@@ -51,11 +72,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--precision-csv", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--pool-llm", action="store_true",
+                    help="Collapse all LLM cells into one pooled row. Use when per-variant\n coverage is too thin for the breakdown to be a ranking.")
     ap.add_argument("--title", default="Protein–ligand contact identification "
                                        "from a structure file")
     args = ap.parse_args()
 
-    df = aggregate(pd.read_csv(args.precision_csv))
+    df = aggregate(pd.read_csv(args.precision_csv), pool_llm=args.pool_llm)
     if df.empty:
         print("no rows to plot")
         return 1

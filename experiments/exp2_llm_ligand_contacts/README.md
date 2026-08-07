@@ -3,7 +3,7 @@ experiment:
   id: exp2
   title: "Can a general-purpose LLM identify a ligand's contact residues from a structure file?"
   kind: evals
-  status: harness-complete-awaiting-run
+  status: dev-sweep-complete
 ---
 
 # exp2 — LLM protein–ligand contact identification
@@ -11,10 +11,22 @@ experiment:
 **Question.** Given the coordinate text of a protein–ligand complex and the identity of
 the bound ligand, which protein residues does the LLM say are within 4.0 Å of it?
 
-**Answer: no model measured yet.** The harness, the frozen 100-structure eval set, the
-baselines and the pre-spend gate are complete; `test_harness.py` passes 31/31. What
-*is* measured is the scale the eventual answer has to be read against, and it is not
-the one you would guess.
+**Answer (dev sweep, GPT-OSS 20B, 16 structures): no.** Pooled over every response that
+produced a residue set at all, F1 is **0.052** [0.017, 0.096] — *below* a random pick of
+the same size (0.067) and far below naming binding-enriched residue types with no
+geometry at all (0.167). Its false positives sit a median **14.3 Å** from the ligand,
+against a 4 Å criterion.
+
+And that is scored on the 17% of requests that produced an answer. **53% of successful
+responses were literally `{"contacts": []}`** and another 10% spent the entire 32k-token
+budget reasoning and emitted nothing. Of the answers that did arrive, **44 of 52 are a
+single unbroken run of consecutive residue numbers** — `frac_consecutive` = 0.98, the
+same degenerate shape exp1 found, in a task where the answer was sitting in the prompt.
+
+<img src="plots/dev_where_we_stand.png" alt="GPT-OSS 20B pooled against oracle, sticky_prior, random and file_position baselines" width="92%">
+
+This is a dev-scale result on 16 structures and one small model; see *Dev sweep* below
+for what it does and does not support. The full run is not yet done.
 
 ### The bar is 0.167, not chance
 
@@ -237,6 +249,87 @@ reading is internal to one set of responses, so difficulty cancels.
 **Handing over N is a strictly easier setting** than a blind one, and is labelled as
 such wherever it appears.
 
+## Dev sweep
+
+GPT-OSS 20B, all 9 variants, the 16-structure size-stratified dev subset, greedy,
+`reasoning_effort=low`. 140 requests, 22 min, **$0.36**.
+
+### Most requests produce no answer
+
+| outcome | n | share |
+|---|---:|---:|
+| usable residue set | **24** | 17% |
+| `{"contacts": []}` — a well-formed refusal | **67** | 48% |
+| other unparseable / no residue survived filtering | 35 | 25% |
+| `ReasoningBudgetExhausted` (32k spent, nothing emitted) | 14 | 10% |
+
+The empty list is not a parsing failure: the model returns valid JSON containing zero
+residues. Every variant does it, including the ones that state the criterion, supply
+the true count, and suggest a procedure.
+
+### What the answers look like
+
+| variant | n | `frac_consecutive` | `frac_sticky` | (background) | n_pred |
+|---|---:|---:|---:|---:|---:|
+| `v1_minimal` | 2 | 1.000 | 0.382 | 0.385 | 16.0 |
+| `v2_criterion` | 1 | 1.000 | 0.384 | 0.364 | 99.0 |
+| `v3_criterion_exactN` | 6 | 0.983 | 0.288 | 0.332 | 10.8 |
+| `v4_criterion_strategy` | 3 | 1.000 | 0.378 | 0.351 | 9.3 |
+| `v5_seqonly` | 1 | 1.000 | 0.400 | 0.308 | 10.0 |
+| `v6_full_pdb` | 4 | 0.978 | 0.345 | 0.375 | 12.5 |
+| `v7_mmcif` | 2 | 1.000 | 0.390 | 0.342 | 11.5 |
+| `v8_lean_table` | 2 | 1.000 | 0.367 | 0.351 | 9.5 |
+| `v9_ligand_displaced` | 3 | 0.875 | 0.444 | 0.343 | 5.0 |
+
+`frac_consecutive` at 0.98 means essentially every adjacent pair of predicted residue
+numbers differs by exactly 1. **44 of 52 answers are one unbroken run** — the model
+picks a starting residue and counts upward. `frac_sticky` tracks its background almost
+exactly, so it is not even using the residue-type prior that `sticky_prior` shows to be
+worth 2.5× chance; it is emitting a contiguous block.
+
+That is exp1's arithmetic sweep in a new setting. exp1 could at least argue the model
+had nothing to go on. Here the coordinates are in the prompt.
+
+**`v4_criterion_strategy` is the sharpest evidence.** It spells out the procedure —
+find the ligand atoms, compute per-residue distances, keep those under the cutoff — and
+still produces a contiguous run (`frac_consecutive` 1.000) scoring 0.067. Being told
+how does not help.
+
+### The displacement control is uninformative here
+
+`v9` scores **0.000 against the displaced ground truth and 0.000 against the original**
+(n=3). The control is built to separate computing from recalling, and the answer is
+neither: a contiguous block matches no binding site, real or displaced. The control
+will only start earning its keep once a model scores above the floor at all.
+
+### Reasoning effort is a capability cliff, not a setting
+
+| `reasoning_effort` | outcome on the smallest dev structure (31k tokens) |
+|---|---|
+| `low` | answers in **3.6 s**, 239 output tokens |
+| `medium` | 16k budget spent reasoning, **no answer** |
+| Together default | 32k budget spent reasoning, **no answer** |
+
+At medium and above the model tries to walk the coordinates atom by atom and never
+converges. The sweep therefore runs at `low`, which means the headline describes a model
+answering quickly rather than one trying hard — stated here because it is a real
+limitation of what was measured, not a footnote. A larger budget does not fix it: 14 of
+140 requests hit the 32k ceiling even at `low`, one after 150,417 characters of
+reasoning.
+
+### What this does and does not support
+
+**Supported:** GPT-OSS 20B does not do this task. It refuses more often than it answers,
+and its answers are a contiguous block of residue numbers that scores at or below chance
+with false positives 14 Å from the ligand.
+
+**Not supported:** any ranking among the nine variants. Per-variant `n` is 1–6 after the
+refusals, so the differences in that table are noise — `v2_criterion` shows F1 0.200 off
+a *single* response that emitted 99 residues for an 11-contact structure. The pooled
+number is the only F1 here that should be quoted, and exp2's own reproducibility floor
+(`repeat_variance.py`) has not been measured yet, so even it has an unquantified
+resolution limit.
+
 ## The pre-spend gate
 
 `test_harness.py` must exit 0 before any budget is spent. exp1's gate compared against
@@ -266,6 +359,41 @@ binding-residue lists; its download endpoint answers HTTP 200 with a zero-byte b
 this workstation, so the check would be permanently skipped and is not implemented. The
 from-scratch parser covers the definitional-drift class it was meant to catch. This is
 stated rather than left as an unexplained absence.
+
+## Harness bugs found (and what they would have cost)
+
+All three surfaced in the *first* dev sweep, which is the reason it was thrown away and
+re-run. Recorded because each produced plausible-looking data that was wrong.
+
+1. **Reasoning was never captured.** Together streams gpt-oss's chain of thought in a
+   delta field called `reasoning`; the harness, inherited from exp1, read only
+   `reasoning_content`. Every response therefore recorded *0 chars of reasoning*, making
+   a request that spent its whole 32k budget thinking indistinguishable from one that
+   returned nothing — a capability limit disguised as an empty reply. `usage`
+   `reasoning_tokens` is also 0 for gpt-oss on Together even when the entire completion
+   was reasoning, so `completion_tokens` is the only trustworthy count. With the fix the
+   same failures report up to 150,417 characters.
+
+2. **The response-format example was copyable, and was copied.** It illustrated the
+   answer shape as `{"chain": "A", "resseq": 145, "resname": "TYR"}`, and **15% of
+   non-empty responses came back containing A:145 TYR — always as the first entry, and
+   in 0 of 11 cases was residue 145 actually a TYR in the structure being asked about.**
+   Several then counted upward from it. A format example built from plausible values is
+   an answer the prompt hands over for free; it is now angle-bracket placeholders.
+   `test_harness.py` gained a check that rejects any concrete residue value in the
+   instruction text, plus a regression assertion that the check fires on the exact
+   string that caused this. The contaminated run is kept at
+   `data/archive/responses_dev_format_example_copied.jsonl.gz` as the evidence.
+
+   Note what this would have cost: the copied residues form contiguous runs, so the
+   degeneracy diagnostic would have read ~1.0 either way. The prompt-induced artefact
+   and the model's own artefact look identical in the summary statistics, and only
+   reading the raw responses separated them.
+
+3. **The resume key did not include the prompt.** Fixing (2) and re-running would have
+   skipped every structure as already done, silently scoring the contaminated responses
+   a second time. The key now carries a SHA-256 prefix of the exact prompt sent — the
+   same lesson temperature taught exp1.
 
 ## Reproducibility
 
