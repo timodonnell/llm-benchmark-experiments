@@ -35,6 +35,7 @@ from __future__ import annotations
 import gzip
 import json
 import math
+import re
 from pathlib import Path
 
 import gemmi
@@ -414,6 +415,54 @@ def test_prompt_contains_answer(records: list[dict]) -> None:
           not n_bad, f"{len(n_bad)}: {n_bad[:3]}")
 
 
+def test_format_example_is_not_copyable(records: list[dict]) -> None:
+    """The response-format illustration must not look like a usable answer.
+
+    A format example built from a plausible residue is an answer the prompt hands over
+    for free. The first version of `RESPONSE_FORMAT` showed `A / 145 / TYR`, and 15% of
+    non-empty dev responses came back containing exactly that — always as the first
+    entry, and never a residue that was actually a TYR at 145 in the structure being
+    asked about. The model copied the illustration and then counted upwards from it.
+
+    So: the instruction text must contain no (resseq, resname) pair that parses as a
+    real residue reference. Placeholders in angle brackets do not parse and are fine.
+    """
+    print("\n== response-format example ==")
+
+    # Detect the *pattern*, not whether it resolves. Checking resolution against one
+    # structure's residues passes vacuously — A:145 TYR was not a real residue in any
+    # of the 11 structures the model copied it into, which is exactly why the copying
+    # was invisible until the responses were read.
+    def copyable(text: str) -> list[str]:
+        hits = []
+        hits += [f'resseq={m}' for m in re.findall(r'"resseq"\s*:\s*(-?\d+)', text)]
+        hits += [f'resname={m}' for m in re.findall(r'"resname"\s*:\s*"([A-Za-z]{3})"',
+                                                    text)]
+        hits += [f'chain={m}' for m in re.findall(r'"chain"\s*:\s*"([A-Za-z0-9])"', text)]
+        return hits
+
+    bad = []
+    for rec in records[:25]:
+        for variant, pv in VARIANTS.items():
+            if not applicable(variant, rec):
+                continue
+            head = pv.build(rec).split(pv.payload_header)[0]
+            found = copyable(head)
+            if found:
+                bad.append(f"{rec['pdb_id']}/{variant}: {found[:3]}")
+    check("no concrete residue values in the instruction text",
+          not bad, f"{len(bad)}: {bad[:3]}")
+
+    # The check has to fire on the prompt that actually caused the problem, or it is
+    # decoration. This is the exact string the first dev sweep shipped.
+    regression = (
+        'Respond with exactly this JSON object and nothing else:\n\n'
+        '{"contacts": [{"chain": "A", "resseq": 145, "icode": "", "resname": "TYR"}]}'
+    )
+    check("the check fires on the format example that caused the copying",
+          bool(copyable(regression)), f"detected {copyable(regression)}")
+
+
 def test_no_answer_leak(records: list[dict]) -> None:
     """A prompt must not contain the answer as a readable list.
 
@@ -529,6 +578,7 @@ if __name__ == "__main__":
     test_parser()
     test_ground_truth(records)
     test_prompt_contains_answer(records)
+    test_format_example_is_not_copyable(records)
     test_no_answer_leak(records)
     test_metric_properties(records)
     test_baselines(records)

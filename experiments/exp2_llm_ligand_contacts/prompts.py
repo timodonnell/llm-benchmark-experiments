@@ -53,14 +53,23 @@ CRITERION = (
     "symmetry mates or any other copy of the structure."
 )
 
-RESPONSE_FORMAT = """Respond with exactly this JSON object and nothing else:
+# The example here uses angle-bracket placeholders rather than a concrete residue.
+# An earlier version showed `{"chain": "A", "resseq": 145, "resname": "TYR"}` as the
+# format, and 15% of non-empty responses came back containing A:145 TYR — always as
+# the first entry, and in 0 of 11 cases was residue 145 actually a TYR in that
+# structure. The model was copying the illustration instead of computing, and then
+# walking 146, 147, 148 from that seed. A format example built from plausible values
+# is an answer the prompt supplies for free; it has to be unmistakably a placeholder.
+RESPONSE_FORMAT = """Respond with exactly one JSON object and nothing else, in this \
+shape:
 
-{"contacts": [{"chain": "A", "resseq": 145, "icode": "", "resname": "TYR"}]}
+{"contacts": [{"chain": <chain id>, "resseq": <residue number>, \
+"icode": <insertion code>, "resname": <three-letter residue name>}, ...]}
 
-Use the chain identifier and residue sequence number exactly as they appear in the \
-coordinates. Set "icode" to the insertion code if the residue has one, otherwise "". \
-Set "resname" to the three-letter residue name. List only protein residues; do not \
-list the ligand, waters, ions or other heteroatom groups."""
+Every field is a JSON string except "resseq", which is a number. Use the chain \
+identifier and residue sequence number exactly as they appear in the coordinates. Set \
+"icode" to the residue's insertion code, or "" if it has none. List only protein \
+residues; do not list the ligand, waters, ions or other heteroatom groups."""
 
 STRATEGY = """Suggested approach: first locate every atom belonging to the ligand and \
 note its x, y, z coordinates. Then scan the protein atoms and, for each one, compute \

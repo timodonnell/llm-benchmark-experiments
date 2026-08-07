@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
 import os
 import random
@@ -122,8 +123,22 @@ def dev_subset(records: list[dict], n: int = DEV_SIZE, seed: int = DEV_SEED) -> 
     return sorted(picked, key=lambda r: r["pdb_id"])
 
 
-def key_of(rec: dict, model: str, variant: str, effort: str, temperature: float) -> str:
-    return f"{model}|{effort}|t{temperature}|{variant}|{rec['pdb_id']}"
+def prompt_fingerprint(prompt: str) -> str:
+    """Short digest of the exact prompt sent.
+
+    In the resume key so that editing a prompt cannot silently merge old and new
+    responses into one file. This is the same lesson temperature taught exp1: the key
+    has to name everything that changes what the model was asked, or a re-run quietly
+    scores a mixture. It earned its place immediately — the first dev sweep shipped a
+    response-format example the model copied 15% of the time, and without this the
+    fixed re-run would have skipped every structure as already done.
+    """
+    return hashlib.sha256(prompt.encode()).hexdigest()[:8]
+
+
+def key_of(rec: dict, model: str, variant: str, effort: str, temperature: float,
+           fingerprint: str) -> str:
+    return f"{model}|{effort}|t{temperature}|{variant}|{fingerprint}|{rec['pdb_id']}"
 
 
 def load_done(path: Path) -> set[str]:
@@ -179,8 +194,16 @@ def call_model(
             if delta is not None:
                 if getattr(delta, "content", None):
                     text_parts.append(delta.content)
-                if getattr(delta, "reasoning_content", None):
-                    reasoning_parts.append(delta.reasoning_content)
+                # Together streams gpt-oss's chain of thought as `reasoning`, while
+                # other models on OpenAI-compatible endpoints use `reasoning_content`.
+                # Reading only the latter records "0 chars of reasoning" on a response
+                # that in fact spent its entire budget thinking — which makes a
+                # capability limit look like an empty reply. Both are collected.
+                for attr in ("reasoning_content", "reasoning"):
+                    part = getattr(delta, attr, None)
+                    if part:
+                        reasoning_parts.append(part)
+                        break
             if choice.finish_reason:
                 finish_reason = choice.finish_reason
     elapsed = time.time() - t0
@@ -199,13 +222,19 @@ def call_model(
 
     details = getattr(usage, "completion_tokens_details", None)
     prompt_details = getattr(usage, "prompt_tokens_details", None)
+    # Together reports reasoning_tokens=0 for gpt-oss even when the whole completion
+    # was chain of thought, so `output_tokens` is the only trustworthy count and
+    # reasoning volume is tracked by captured characters instead.
+    reasoning_tokens = getattr(details, "reasoning_tokens", None) if details else None
+    if not reasoning_tokens:
+        reasoning_tokens = getattr(usage, "reasoning_tokens", None) or None
     return dict(
         response_text=text,
         reasoning_chars=sum(len(p) for p in reasoning_parts),
         stop_reason=finish_reason,
         input_tokens=getattr(usage, "prompt_tokens", None),
         output_tokens=getattr(usage, "completion_tokens", None),
-        reasoning_tokens=getattr(details, "reasoning_tokens", None) if details else None,
+        reasoning_tokens=reasoning_tokens,
         cached_input_tokens=getattr(prompt_details, "cached_tokens", None)
         if prompt_details else None,
         elapsed_s=round(elapsed, 2),
@@ -304,7 +333,8 @@ def main() -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     done = load_done(args.out)
     jobs = [(v, r) for v, r in jobs
-            if key_of(r, args.model, v, effort_label, args.temperature) not in done]
+            if key_of(r, args.model, v, effort_label, args.temperature,
+                      prompt_fingerprint(VARIANTS[v].build(r))) not in done]
     print(f"[run] {len(done)} already on disk; {len(jobs)} to do")
     if not jobs:
         return 0
@@ -317,7 +347,9 @@ def main() -> int:
         pv = VARIANTS[variant]
         prompt = pv.build(rec)
         row = dict(
-            key=key_of(rec, args.model, variant, effort_label, args.temperature),
+            key=key_of(rec, args.model, variant, effort_label, args.temperature,
+                       prompt_fingerprint(prompt)),
+            prompt_sha=prompt_fingerprint(prompt),
             model=args.model,
             variant=variant,
             effort=effort_label,
