@@ -1,0 +1,16 @@
+[project]
+name = "exp2-llm-ligand-contacts"
+version = "0.1.0"
+description = "Benchmark LLMs on identifying protein residues in contact with a bound ligand, given the structure file"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.60",
+    "gemmi>=0.6.4",
+    "tiktoken>=0.7",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+]
+
+[tool.uv]
+package = false

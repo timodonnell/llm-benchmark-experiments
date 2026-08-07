@@ -41,6 +41,17 @@ Full write-up, methodology and caveats: [`experiments/exp1_llm_contact_predictio
 | experiment | task | eval set | models | status |
 |---|---|---|---|---|
 | [exp1](experiments/exp1_llm_contact_prediction/README.md) | residue–residue contact prediction | MarinFold 554-protein set (FoldBench-100 + CASP-FM + CAMEO-hard + low-MSA de-novo) | GPT-OSS 20B, Qwen3.5 9B, Kimi K3 | complete |
+| [exp2](experiments/exp2_llm_ligand_contacts/README.md) | protein–ligand contact identification *from the structure file* | PoseBusters V2, filtered to a 128k context budget | — | harness complete, no run yet |
+
+exp2 asks a different kind of question from exp1 and the difference is worth naming.
+exp1's answer was not in the prompt — the model had to predict a fold it was never
+shown. exp2's answer *is* in the prompt: given the coordinates and a named ligand, the
+contact residues follow by arithmetic, and a few lines of numpy score 1.0. So exp2
+measures long-context numeric reasoning rather than structural-biology knowledge, and
+its main design burden is ruling out the ways a model can produce a right-looking
+answer without doing the geometry — recalling a published binding site, naming the
+residue types that line pockets in general, or keying off the ligand's position in the
+text. Each has a dedicated control.
 
 ## Conventions
 

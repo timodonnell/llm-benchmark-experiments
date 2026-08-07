@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+_scratch*
+data/smoke.jsonl
+# Downloaded PDB files are a cache of RCSB, not an artifact — the frozen eval set
+# carries the exact prompt text, so a rebuild does not depend on this directory.
+data/pdb_cache/
+# Raw responses are committed gzipped (see README "Artifacts"); the uncompressed
+# working copies are not.
+data/responses_*.jsonl
