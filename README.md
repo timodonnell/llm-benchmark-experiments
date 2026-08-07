@@ -41,7 +41,7 @@ Full write-up, methodology and caveats: [`experiments/exp1_llm_contact_predictio
 | experiment | task | eval set | models | status |
 |---|---|---|---|---|
 | [exp1](experiments/exp1_llm_contact_prediction/README.md) | residue–residue contact prediction | MarinFold 554-protein set (FoldBench-100 + CASP-FM + CAMEO-hard + low-MSA de-novo) | GPT-OSS 20B, Qwen3.5 9B, Kimi K3 | complete |
-| [exp2](experiments/exp2_llm_ligand_contacts/README.md) | protein–ligand contact identification *from the structure file* | PoseBusters V2, filtered to a 128k context budget | — | harness complete, no run yet |
+| [exp2](experiments/exp2_llm_ligand_contacts/README.md) | protein–ligand contact identification *from the structure file* | PoseBusters V2, 100 structures under a 128k context budget | — | baselines measured, models pending |
 
 exp2 asks a different kind of question from exp1 and the difference is worth naming.
 exp1's answer was not in the prompt — the model had to predict a fold it was never
@@ -52,6 +52,14 @@ its main design burden is ruling out the ways a model can produce a right-lookin
 answer without doing the geometry — recalling a published binding site, naming the
 residue types that line pockets in general, or keying off the ligand's position in the
 text. Each has a dedicated control.
+
+That burden is already paying: the **`sticky_prior` baseline — rank residues by how
+often each *type* lines a ligand site anywhere in the PDB, take the top K, never read a
+coordinate — scores F1 0.167 against random's 0.067.** Two and a half times chance
+without any geometry. A model at 0.10 would look half again better than random while
+doing strictly less than that, so the reference line for "did it read the coordinates"
+is 0.167 and not the random floor. This is reporting rule #1 in miniature, found before
+any model was run.
 
 ## Conventions
 

@@ -11,10 +11,40 @@ experiment:
 **Question.** Given the coordinate text of a protein–ligand complex and the identity of
 the bound ligand, which protein residues does the LLM say are within 4.0 Å of it?
 
-**Answer: not yet measured.** The harness, the frozen 100-structure eval set, the
-baselines and the pre-spend gate are complete and `test_harness.py` passes 31/31 checks;
-no API budget has been spent. The next step is the dev sweep (see *Running*), after
-which this section states the result.
+**Answer: no model measured yet.** The harness, the frozen 100-structure eval set, the
+baselines and the pre-spend gate are complete; `test_harness.py` passes 31/31. What
+*is* measured is the scale the eventual answer has to be read against, and it is not
+the one you would guess.
+
+### The bar is 0.167, not chance
+
+All four non-LLM predictors, over all 100 structures, through the same code path the
+models will use:
+
+| predictor | F1 | 95% CI | median d_fp | reads coordinates? |
+|---|---:|---|---:|:--:|
+| `oracle` | **1.000** | [1.000, 1.000] | — | yes — this is the whole task |
+| `sticky_prior` | **0.167** | [0.143, 0.191] | 13.0 Å | **no** |
+| `random_k` | 0.067 | [0.052, 0.084] | 13.9 Å | no |
+| `file_position` | 0.040 | [0.024, 0.058] | 17.6 Å | no |
+
+The `sticky_prior` and `random_k` intervals do not overlap, so that gap is real at
+n=100 and not a sampling artefact.
+
+`sticky_prior` ranks residues purely by how often each *type* lines a ligand site
+across the PDB — TRP, HIS, TYR, PHE first; GLY, ALA last — takes the top K, and never
+looks at a coordinate. It scores **2.5× chance**. So a model reporting F1 0.10 would
+read as "50% better than random" while in fact doing strictly less than naming the
+sticky residues and stopping. Any claim that a model read the coordinates has to clear
+0.167, and the random line is the wrong reference.
+
+`file_position` scoring *below* chance is the other useful surprise: in a PDB file the
+ligand's HETATM records follow every protein chain, so the residues nearest it *in the
+text* are the C-terminal tail of the last chain — usually nowhere near the site. The
+text-adjacency shortcut is not available here, and that is now measured rather than
+assumed.
+
+<img src="plots/baselines.png" alt="Baseline F1 and false-positive distance on the 100-structure eval set" width="90%">
 
 The full 9-variant sweep over all 100 structures is **878 requests, 41.7M input tokens,
 ~$3.23** on GPT-OSS 20B — measured by `--dry-run` against the frozen prompts, not
@@ -51,8 +81,12 @@ exactly, so tools-off *is* the experiment.
 Source is the published **PoseBusters V2** list — `posebusters_paper_results.csv` from
 [Zenodo record 8278563](https://zenodo.org/records/8278563), rows with
 `dataset == "posebuster"`, giving 428 distinct `(pdb_id, ccd_id)` pairs. Those entries
-are X-ray, deposited 2021 or later, and already curated so the named ligand is the
-biologically relevant one rather than a buffer component or cryoprotectant. Naming the
+are X-ray, *released* 2021 or later, and already curated so the named ligand is the
+biologically relevant one rather than a buffer component or cryoprotectant. (Release,
+not deposition: the 100 kept here carry HEADER deposition dates spanning 2020–2023.
+Recency limits how much of a structure a model can have memorised, but does not
+eliminate it — every one of these predates any current training cutoff, which is why
+the `v9` displacement control exists rather than relying on novelty.) Naming the
 ligand by CCD id is what makes the question well-posed: the prompt points at one
 specific heteroatom group. The derived id list is committed to
 `data/posebusters_v2_ids.csv` so a rebuild cannot silently drift.
