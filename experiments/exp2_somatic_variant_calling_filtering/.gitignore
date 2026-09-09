@@ -1,0 +1,14 @@
+# Recovered inputs, the reference genome and the full 192k-candidate tables are all
+# rebuildable from provenance/sources.tsv, so they are not committed.
+data/raw/
+data/intermediate/
+data/discovery/
+data/processed/candidates.parquet
+data/validation_private/labels.parquet
+.venv/
+logs/
+__pycache__/
+
+# Only the gzipped copies of the large JSONL artefacts are committed.
+data/benchmark_public/examples.jsonl
+data/results/*.jsonl

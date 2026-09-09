@@ -1,0 +1,83 @@
+# Label definitions for the AML31 somatic-variant-review benchmark.
+#
+# Two label systems, as required by the plan.  Thresholds here were chosen after
+# looking at the empirical distributions printed by
+# scripts/03_explore_label_distributions.py and the prefilter sweep in
+# scripts/04_candidate_universe_stats.py -- see provenance/RECONSTRUCTION.md for the
+# rationale behind each number.
+
+# ---------------------------------------------------------------------------
+# The candidate universe the benchmark draws from.
+#
+# Barnell's universe was `MuTect ∪ VarScan` on 30x/50x downsampled BAMs.  Those
+# calls are not public and cannot be regenerated without the BAMs (dbGaP phs000159),
+# so we approximate "a somatic caller would have emitted this candidate" with an
+# explicit prefilter over the AML31 discovery-WGS read counts.  This is an
+# approximation and is named as one everywhere it is used.
+candidate_universe:
+  min_tumor_depth: 20          # below this there is not enough evidence to review
+  min_normal_depth: 10
+  min_tumor_alt_count: 3       # MuTect/VarScan both need at least a few ALT reads
+  max_normal_vaf: 0.01         # somatic callers reject appreciable normal support
+  require_readcount_ref_match: true
+
+# ---------------------------------------------------------------------------
+# barnell_historical -- exactly the rule Barnell et al. used.
+#   positive = candidate is in the AML31 platinum list
+#   negative = candidate is not in the AML31 platinum list
+# Reproduced here so results are comparable with the historical experiment, noise
+# and all.  Its noise rate is measured, not assumed: see the
+# `frac_non_plat_in_gold` column of scripts/04_candidate_universe_stats.py.
+barnell_historical:
+  positive: in_platinum
+  negative: not in_platinum
+
+# ---------------------------------------------------------------------------
+# strict_validation -- the scientifically cleaner rule.
+#
+# POSITIVE  orthogonal capture sequencing supports the somatic allele:
+#           the site is in the AML31 platinum list, which by construction required
+#           deep validation coverage, significant tumor-vs-normal enrichment across
+#           independent libraries and aligners, and passing expert manual review.
+#
+# NEGATIVE  the site was tiled by the validation capture design and deeply
+#           sequenced, yet the AML31 project placed it in neither the platinum nor
+#           the gold list -- i.e. the orthogonal data argued against it.
+#
+# EXCLUDE   gold-but-not-platinum: the AML31 project judged these potentially real
+#           but unconfirmable.  Calling them false positives is exactly the error
+#           the plan warns about, so they are dropped from the benchmark entirely
+#           rather than assigned to either class.
+#
+#           Also excluded: sites not tiled by the capture design, which therefore
+#           have no orthogonal evidence either way.
+strict_validation:
+  positive:
+    in_platinum: true
+  negative:
+    in_platinum: false
+    in_gold: false
+    in_capture_design: true
+  exclude:
+    - gold_only                # potentially real, unconfirmable
+    - not_in_capture_design    # no orthogonal evidence exists
+
+# ---------------------------------------------------------------------------
+# Matched-hard subset: negatives are matched to positives on the statistics that
+# would otherwise make the task trivial, so that separating them requires reading
+# the per-allele quality evidence rather than the depth/VAF summary.
+#
+# normal_var_count is deliberately NOT matched: absence of the allele in the normal
+# is legitimate somatic evidence a reviewer is supposed to use, and the universe
+# prefilter above already caps normal support for every candidate.
+matched_hard:
+  match_on:
+    - tumor_depth
+    - normal_depth
+    - tumor_var_count
+    - tumor_VAF
+  tolerances:
+    tumor_depth: 0.20          # relative
+    normal_depth: 0.30         # relative
+    tumor_var_count: 0.25      # relative
+    tumor_VAF: 0.05            # absolute

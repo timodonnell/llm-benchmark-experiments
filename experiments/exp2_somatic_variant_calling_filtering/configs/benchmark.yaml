@@ -1,0 +1,32 @@
+# Benchmark composition.  Every selection is deterministic given this seed.
+random_seed: 20260908
+
+sets:
+  # The larger balanced benchmark.
+  main:
+    n_positive: 500
+    n_negative: 500
+
+  # Same size and balance as Barnell's manual-review experiment (150 platinum /
+  # 150 non-platinum).  Named "derived" because it is NOT the historical 300:
+  # those variants are not public and the candidate universe differs (see
+  # provenance/RECONSTRUCTION.md).  Drawn as a deterministic prefix of `main`.
+  barnell_derived_300:
+    n_positive: 150
+    n_negative: 150
+    subset_of: main
+
+  # Small set for the difficulty pilot.  Deterministic prefix of `main`.
+  pilot_100:
+    n_positive: 50
+    n_negative: 50
+    subset_of: main
+
+  # Negatives matched 1:1 to positives on depth / ALT count / VAF, so the label
+  # cannot be recovered from the coverage summary alone.
+  matched_hard:
+    n_pairs: 300
+
+rendering:
+  reference_context_bp: 25     # +/- this many bases of reference around the candidate
+  min_allele_count_shown: 1    # alleles with fewer supporting reads are summarised only
